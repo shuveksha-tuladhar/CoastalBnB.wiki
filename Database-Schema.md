@@ -9,6 +9,7 @@
 | `email`           | string   | not null, unique, indexed |
 | `password_hash`   | string   | not null                  |
 | `phone_number`    | string   | not null                  |
+| `avatar_url`      | string   | null                      |
 | `created_at`      | datetime | not null                  |
 | `updated_at`      | datetime | not null                  |
 
