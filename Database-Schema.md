@@ -58,8 +58,8 @@
 | column name   | data type| details               |
 |---------------|----------|-----------------------|
 | `id`          | integer  | not null, primary key |
-| `property_id` | integer  | not null, foreign key |
 | `description` | string   | not null              |
+| `is_active`   | Boolean  | not null              |
 
 ### `reviews`
 
