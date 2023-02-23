@@ -1,28 +1,28 @@
 # Database schema
 
-### `users`
+### `Users`
 
 | column name       | data type| details                   |
 |-------------------|----------|---------------------------|
 | `id`              | integer  | not null, primary key     |
 | `username`        | string   | not null, unique, indexed |
 | `email`           | string   | not null, unique, indexed |
-| `password_hash`   | string   | not null                  |
-| `phone_number`    | string   | not null                  |
-| `avatar_url`      | string   | null                      |
-| `created_at`      | datetime | not null                  |
-| `updated_at`      | datetime | not null                  |
+| `passwordHash`    | string   | not null                  |
+| `phoneNumber`     | string   | not null                  |
+| `avatarUrl`       | string   | null                      |
+| `createdAt`       | datetime | not null                  |
+| `updatedAt`       | datetime | not null                  |
+ 
++ **hasMany** `Properties`
++ **hasMany** `Bookings`
++ **hasMany** `Reviews`
 
-+ **hasMany** `properties`
-+ **hasMany** `bookings`
-+ **hasMany** `reviews`
-
-### `properties`
+### `Properties`
 
 | column name     | data type| details                   |
 |-----------------|----------|---------------------------|
 | `id`            | integer  | not null, primary key     |
-| `user_id`       | integer  | not null, foreign key     |
+| `userId`        | integer  | not null, foreign key     |
 | `address`       | string   | not null                  |
 | `city`          | string   | not null                  |
 | `state`         | string   | null                      |
@@ -33,62 +33,62 @@
 | `price`         | string   | not null                  |
 | `bedrooms`      | integer  | not null                  |
 | `baths`         | integer  | not null                  |
-| `max_guest`     | integer  | not null                  |
-| `created_at`    | datetime | not null                  |
-| `updated_at`    | datetime | not null                  |
+| `maxGuest`      | integer  | not null                  |
+| `createdAt`     | datetime | not null                  |
+| `updatedAt`     | datetime | not null                  |
 
-+ **hasMany** `bookings`
-+ **hasMany** `property_images`
-+ **hasMany** `reviews`
-+ **belongsTo** `users`
-+ **belongsToMany** `amenities` through `propertyAmenities`
++ **hasMany** `Bookings`
++ **hasMany** `PropertyImages`
++ **hasMany** `Reviews`
++ **belongsTo** `Users`
++ **belongsToMany** `Amenities` through `PropertyAmenities`
 
-### `bookings`
-
-| column name   | data type| details               |
-|---------------|----------|-----------------------|
-| `id`          | integer  | not null, primary key |
-| `user_id`     | integer  | not null, foreign key |
-| `property_id` | integer  | not null, foreign key |
-| `start_date`  | datetime | not null              |
-| `end_date`    | datetime | not null              |
-| `created_at`  | datetime | not null              |
-| `updated_at`  | datetime | not null              |
-
-+ **belongsTo** `users`
-+ **belongsTo** `properties`
-
-### `property_images`
+### `Bookings`
 
 | column name   | data type| details               |
 |---------------|----------|-----------------------|
 | `id`          | integer  | not null, primary key |
-| `property_id` | integer  | not null, foreign key |
+| `userId`      | integer  | not null, foreign key |
+| `propertyId`  | integer  | not null, foreign key |
+| `startDate`   | datetime | not null              |
+| `endDate`     | datetime | not null              |
+| `createdAt`   | datetime | not null              |
+| `updatedAt`   | datetime | not null              |
+
++ **belongsTo** `Users`
++ **belongsTo** `Properties`
+
+### `PropertyImages`
+
+| column name   | data type| details               |
+|---------------|----------|-----------------------|
+| `id`          | integer  | not null, primary key |
+| `propertyId` | integer  | not null, foreign key |
 | `url`         | string   | not null              |
 
-+ **belongsTo** `properties`
++ **belongsTo** `Properties`
 
-### `amenities`
+### `Amenities`
 
 | column name   | data type| details               |
 |---------------|----------|-----------------------|
 | `id`          | integer  | not null, primary key |
 | `description` | string   | not null              |
-| `is_active`   | Boolean  | not null              |
+| `isActive`    | Boolean  | not null              |
 
-+ **belongsToMany** `properties` through `propertyAmenities`
++ **belongsToMany** `Properties` through `PropertyAmenities`
 
-### `reviews`
+### `Reviews`
 
 | column name   | data type| details               |
 |---------------|----------|-----------------------|
 | `id`          | integer  | not null, primary key |
-| `user_id`     | integer  | not null, foreign key |
-| `property_id` | integer  | not null, foreign key |
+| `userId`      | integer  | not null, foreign key |
+| `propertyId`  | integer  | not null, foreign key |
 | `review`      | text     |                       |
 | `rating`      | integer  | not null              |
-| `created_at`  | datetime | not null              |
-| `updated_at`  | datetime | not null              |
+| `createdAt`   | datetime | not null              |
+| `updatedAt`   | datetime | not null              |
 
-+ **belongsTo** `users`
-+ **belongsTo** `properties`
++ **belongsTo** `Users`
++ **belongsTo** `Properties`
