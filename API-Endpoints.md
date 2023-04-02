@@ -13,10 +13,22 @@
 `PUT /api/properties/:id` - edit a property listing\
 `DELETE /api/properties/:id` - remove a property listing
 
+### `propertyimages`  
+`POST /api/propertyimages` - creates a new property image\
+`PUT /api/propertyimages/:id` - edits a property image
+
 ### `bookings`  
-`POST /api/bookings` - make a reservation  
-`GET /api/bookings/new` - make a reservation  
+`GET /api/bookings` - returns list of all bookings by user\
+`GET /api/bookings/:id` - returns a single booking\
+`GET /api/bookings/:id` - edits a booking listing\
+`POST /api/bookings` -  creates a new booking\
+`PUT /api/bookings/:id` - updates a booking listing\
+`DELETE /api/bookings/:id` - deletes a booking listing
 
 ### `reviews`  
-`POST /api/reviews` - make a review  
-`GET /api/reviews` - return reviews 
+`GET /api/reviews` - returns all the reviews\ 
+`GET /api/reviews/:id` - returns a review by id\
+`GET /api/reviews/:id` - returns a review by id to edit\
+`POST /api/reviews` - creates a new review\ 
+`PUT /api/reviews/:id` - updates a review\
+`DELETE /api/review/:id` - deletes a review
