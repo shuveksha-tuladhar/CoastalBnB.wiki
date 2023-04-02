@@ -2,8 +2,8 @@
 
 ### `users`  
 `GET /api/users/:id` - returns the user information by userid\
-`POST /api/signup` - sign up
-`POST /api/login` - log in
+`POST /api/signup` - sign up\
+`POST /api/login` - log in\
 `POST /api/logout` - log out
 
 ### `properties`  
